@@ -1,0 +1,6 @@
+The 'use client' directive should be placed on the smallest possible leaf component (like LikeButton) 
+because it creates a module dependency boundary: every file imported by that component is also shipped to the browser. 
+Putting it on the page instead would force the entire page, including its data-fetching logic and all child components, 
+into the client JavaScript bundle, defeating the performance benefits of Server Components. Keeping the boundary on the 
+leaf ensures that the data-fetching and static rendering work stays on the server, sending only the minimal interactive 
+code to the browser.
