@@ -1,0 +1,11 @@
+List of Client Components
+
+The client components in this project are app/dashboard/CommentsChart.tsx (required for Recharts) 
+and app/dashboard/error.tsx (required by Next.js). All other components are Server Components.
+
+Note:
+
+I would use a Route Handler instead of a Server Action when I need to expose a stable REST API for external 
+clients (like mobile apps, third-party webhooks, or external services) that are outside of my Next.js application. 
+Server Actions are strictly designed for internal UI mutations triggered by React components and forms. Route Handlers 
+give me full control over HTTP methods (GET, POST, PUT, DELETE), headers, and standard HTTP response formats.
