@@ -1,0 +1,17 @@
+Prediction:
+
+Before building, I predicted the dashboard would be Static (○) because I cached the data with 'use cache'.
+The dynamic timestamp was isolated in <Suspense>, so I didn't think it would affect the main page.
+
+Findings & Explanation:
+
+My prediction was partially correct, but the framework revealed a more powerful model.
+The build output marked /dashboard as ◐ (Partial Prerender), not fully static or dynamic. 
+This confirms that my <Suspense> boundary successfully created a 'dynamic hole' within a statically pre-rendered shell.
+
+Why this is correct and important: 
+
+This hybrid approach is the ideal outcome. The posts table was statically generated at build time (1h revalidation), 
+meaning it loads instantly. The timestamp, however, is streamed dynamically on every request. This proves that Next.js 
+can serve a fast, cached user experience while still providing real-time data for the parts of the page that need it. It 
+effectively eliminates the trade-off between 'fast but stale' and 'fresh but slow'.
